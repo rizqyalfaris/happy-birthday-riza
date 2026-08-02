@@ -1,0 +1,3 @@
+{
+    "rewrites": [{ "source": "/(.*)", "destination": "/happy-birthday-rizot-final.html" }]
+}

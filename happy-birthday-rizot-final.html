@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday, Rizott!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0A0F0D;
+      --panel: #111A16;
+      --card: #16221C;
+      --neon: #5CFFB1;
+      --neon-dim: #2E7A5A;
+      --purple: #B48CFF;
+      --cream: #EFF7F2;
+      --muted: #7C9086;
+      --line: rgba(92, 255, 177, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--cream);
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+      background-image:
+        linear-gradient(rgba(92, 255, 177, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(92, 255, 177, 0.04) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    .pixel {
+      font-family: 'Press Start 2P', monospace;
+    }
+
+    h1,
+    h2 {
+      line-height: 1.3;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 24px 60px;
+      position: relative;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: var(--neon);
+      margin-bottom: 28px;
+    }
+
+    .badge .dot {
+      width: 6px;
+      height: 6px;
+      background: var(--neon);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--neon);
+      animation: blink 1.4s infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.2;
+      }
+    }
+
+    .hero h1.pixel {
+      font-size: clamp(22px, 4.2vw, 40px);
+      color: var(--cream);
+      margin-bottom: 20px;
+    }
+
+    .hero h1.pixel .lvl {
+      color: var(--neon);
+    }
+
+    .hero p.lede {
+      font-size: clamp(16px, 2vw, 19px);
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 44px;
+      line-height: 1.7;
+    }
+
+    /* XP bar */
+    .xp-wrap {
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    .xp-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .xp-track {
+      height: 14px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .xp-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--neon-dim), var(--neon));
+      border-radius: 999px;
+      transition: width 2s cubic-bezier(.2, .8, .2, 1);
+    }
+
+    .xp-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .scroll-cue {
+      margin-top: 60px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      animation: bob 2.2s ease-in-out infinite;
+    }
+
+    .candle-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .candle {
+      width: 26px;
+      height: 110px;
+      background: linear-gradient(180deg, #FFE1B0, #E8A44C);
+      border-radius: 6px 6px 3px 3px;
+      position: relative;
+    }
+
+    .wick {
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 3px;
+      height: 16px;
+      background: #3a2a1c;
+    }
+
+    .flame {
+      position: absolute;
+      top: -46px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 22px;
+      height: 34px;
+      background: radial-gradient(circle at 50% 70%, var(--gold) 0%, var(--ember) 55%, transparent 75%);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      animation: flicker 1.4s ease-in-out infinite;
+      transform-origin: bottom center;
+      transition: opacity 0.5s ease, transform 0.6s ease;
+    }
+
+    @keyframes flicker {
+
+      0%,
+      100% {
+        transform: translateX(-50%) scale(1) rotate(-2deg);
+      }
+
+      50% {
+        transform: translateX(-50%) scale(1.08) rotate(2deg);
+      }
+    }
+
+    .flame.out {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.2) translateY(10px);
+    }
+
+    .blow-btn {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      background: var(--ember);
+      color: #1a0b04;
+      border: none;
+      padding: 14px 30px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .blow-btn:hover {
+      background: var(--gold);
+    }
+
+    .blow-btn:active {
+      transform: scale(0.96);
+    }
+
+    .after-blow {
+      display: none;
+      max-width: 480px;
+      color: var(--cream);
+      font-size: 15.5px;
+      line-height: 1.8;
+    }
+
+    .after-blow.show {
+      display: block;
+    }
+
+    .signature {
+      margin-top: 70px;
+      font-family: 'Anton', sans-serif;
+      font-size: 14px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .closing {
+      text-align: center;
+      padding-bottom: 140px;
+    }
+
+    .scroll-cue .arrow {
+      width: 1px;
+      height: 30px;
+      background: linear-gradient(var(--neon), transparent);
+    }
+
+    @keyframes bob {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(8px);
+      }
+    }
+
+    /* ===== SECTION SHELL ===== */
+    section {
+      padding: 100px 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+
+    .section-head .tag {
+      font-size: 11px;
+      color: var(--purple);
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .section-head h2.pixel {
+      font-size: clamp(18px, 3vw, 26px);
+      color: var(--cream);
+    }
+
+    .section-head p.sub {
+      color: var(--muted);
+      max-width: 520px;
+      margin: 18px auto 0;
+      line-height: 1.7;
+      font-size: 15.5px;
+    }
+
+    /* ===== ACHIEVEMENTS ===== */
+    .ach-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .ach-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .ach-icon {
+      flex: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(92, 255, 177, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .ach-body h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--cream);
+    }
+
+    .ach-body p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .ach-unlocked {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 10px;
+      letter-spacing: 1px;
+      color: var(--neon);
+      background: rgba(92, 255, 177, 0.08);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    /* ===== CHEAT CODES ===== */
+    .cheat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cheat {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px 22px;
+    }
+
+    .cheat-code {
+      flex: none;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 11px;
+      color: var(--purple);
+      background: rgba(180, 140, 255, 0.1);
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    .cheat p {
+      font-size: 15px;
+      color: var(--cream);
+      line-height: 1.6;
+    }
+
+    /* ===== CLOSING ===== */
+    .closing {
+      text-align: center;
+      padding-bottom: 140px;
+    }
+
+    .closing-msg {
+      max-width: 600px;
+      margin: 0 auto 44px;
+      color: var(--muted);
+      font-size: 16.5px;
+      line-height: 1.9;
+    }
+
+    .closing-msg b {
+      color: var(--cream);
+      font-weight: 700;
+    }
+
+    .reveal-box {
+      display: inline-block;
+      background: var(--panel);
+      border: 1px dashed var(--line);
+      border-radius: 16px;
+      padding: 32px 36px;
+    }
+
+    .reveal-btn {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 11px;
+      background: var(--neon);
+      color: #04140C;
+      border: none;
+      padding: 16px 26px;
+      border-radius: 10px;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .reveal-btn:hover {
+      background: var(--cream);
+    }
+
+    .reveal-btn:active {
+      transform: scale(0.96);
+    }
+
+    .secret {
+      display: none;
+      margin-top: 22px;
+      font-size: 14.5px;
+      color: var(--cream);
+      line-height: 1.8;
+      max-width: 400px;
+    }
+
+    .secret.show {
+      display: block;
+    }
+
+    .signature {
+      margin-top: 60px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--muted);
+    }
+
+    @media(max-width:640px) {
+      .ach-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 70px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <section class="hero">
+    <div class="badge"><span class="dot"></span>NOW LOADING: TAHUN BARU</div>
+    <h1 class="pixel">HAPPY BIRTHDAY RIZA<br><span class="lvl">LEVEL UP!</span></h1>
+    <p class="lede">Selamat ulang tahun zot! Resmi naik level hari ini. Stat nambah, XP full, tinggal lanjut main sampai
+      tamat game-nya.</p>
+
+    <div class="xp-wrap">
+      <div class="xp-label"><span>XP hidup</span><span>MAX</span></div>
+      <div class="xp-track">
+        <div class="xp-fill" id="xpFill"></div>
+      </div>
+      <p class="xp-note">Selamat, kamu unlock 1 tahun pengalaman baru 🎮</p>
+    </div>
+
+    <div class="scroll-cue"><span>Scroll dikit</span><span class="arrow"></span></div>
+  </section>
+
+  <section class="achievements">
+    <div class="section-head">
+      <span class="tag pixel">ACHIEVEMENTS</span>
+      <h2 class="pixel">Yang udah kamu buka</h2>
+      <p class="sub">Ini bukan hoki. Ini hasil grinding kamu diam-diam selama ini.</p>
+    </div>
+    <div class="ach-grid">
+      <div class="ach-card">
+        <div class="ach-icon">💪</div>
+        <div class="ach-body">
+          <h3>Survivor</h3>
+          <p>Berhasil lewat hari-hari berat tanpa nyerah, walau kadang pengen banget rebahan seharian.</p>
+          <span class="ach-unlocked">UNLOCKED</span>
+        </div>
+      </div>
+      <div class="ach-card">
+        <div class="ach-icon">🔥</div>
+        <div class="ach-body">
+          <h3>Keras Kepala (positif)</h3>
+          <p>Tetep jalan meski hasilnya belum kelihatan. Itu bukan keras kepala, itu niat.</p>
+          <span class="ach-unlocked">UNLOCKED</span>
+        </div>
+      </div>
+      <div class="ach-card">
+        <div class="ach-icon">🧠</div>
+        <div class="ach-body">
+          <h3>Level Up Mental</h3>
+          <p>Makin gede, makin ngerti mana yang worth diperjuangin dan mana yang cukup dilepas aja.</p>
+          <span class="ach-unlocked">UNLOCKED</span>
+        </div>
+      </div>
+      <div class="ach-card">
+        <div class="ach-icon">🚀</div>
+        <div class="ach-body">
+          <h3>Next Chapter</h3>
+          <p>Belum kebuka, tapi udah nempel di inventory kamu. Tinggal jalanin aja, pasti sampai.</p>
+          <span class="ach-unlocked">IN PROGRESS</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cheats">
+    <div class="section-head">
+      <span class="tag pixel">CHEAT CODES</span>
+      <h2 class="pixel">Buat lanjut main tahun ini</h2>
+    </div>
+    <div class="cheat-list">
+      <div class="cheat">
+        <span class="cheat-code">↑ ↑</span>
+        <p>Capek boleh, berhenti jangan. Rebahan bentar terus lanjut lagi, itu udah cukup.</p>
+      </div>
+      <div class="cheat">
+        <span class="cheat-code">↓ ↓</span>
+        <p>Gagal itu cuma checkpoint, bukan game over. Coba lagi aja, nggak usah baper lama-lama.</p>
+      </div>
+      <div class="cheat">
+        <span class="cheat-code">← →</span>
+        <p>Nggak usah nyaman terus. Sesekali ambil jalan yang belum pernah kamu coba.</p>
+      </div>
+      <div class="cheat">
+        <span class="cheat-code">A + B</span>
+        <p>Kerja keras plus sedikit keberuntungan itu kombo paling ampuh. Terus asah dua-duanya.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="section-head">
+      <span class="tag pixel">GAME UPDATE</span>
+      <h2 class="pixel">Buat kamu, hari ini</h2>
+    </div>
+    <p class="closing-msg">
+      Selamat ulang tahun, Rizoott. Nggak perlu jadi sempurna, cukup terus jalan aja setiap hari, se-pelan apapun itu. Udah
+      keren bisa di titik ini sekarang, tinggal terusin aja momentumnya. Semoga tahun ini lebih banyak <b>rezeki yang
+        dateng</b>. <br><br>Aamiin.
+    </p>
+
+    <div class="reveal-box">
+      <button class="reveal-btn pixel" id="revealBtn">KLIK BUAT BONUS</button>
+      <p class="secret" id="secretMsg">Bonus level: <br>Punya aa yang ganteng dan selalu dukung apapun yang terjadi. Anggap ini
+        extra life kalau suatu hari kalo ngerasa kehabisan nyawa. Happy birthday zot 🎉</p>
+    </div>
+
+    <p class="signature pixel">FROM: AA PALING GANTENG (rizqyalfaris)</p>
+  </section>
+
+  <script>
+    const btn = document.getElementById('blowBtn');
+    const flame = document.getElementById('flame');
+    const after = document.getElementById('afterBlow');
+    btn.addEventListener('click', () => {
+      flame.classList.add('out');
+      after.classList.add('show');
+      btn.disabled = true;
+      btn.style.opacity = '0.5';
+      btn.style.cursor = 'default';
+    });
+
+    const f1 = document.getElementById('f1');
+    const f2 = document.getElementById('f2');
+    let t = 0;
+    function animateFlames() {
+      t += 0.02;
+      const wobble1 = Math.sin(t) * 8;
+      const wobble2 = Math.cos(t * 1.3) * 10;
+      f1.setAttribute('transform', `translate(0, ${wobble1})`);
+      f2.setAttribute('transform', `translate(0, ${wobble2})`);
+      requestAnimationFrame(animateFlames);
+    }
+    animateFlames();
+  </script>
+
+  <script>
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('xpFill').style.width = '100%';
+      }, 400);
+    });
+
+    const revealBtn = document.getElementById('revealBtn');
+    const secretMsg = document.getElementById('secretMsg');
+    revealBtn.addEventListener('click', () => {
+      secretMsg.classList.add('show');
+      revealBtn.textContent = 'BONUS DIBUKA';
+      revealBtn.disabled = true;
+      revealBtn.style.opacity = '0.6';
+      revealBtn.style.cursor = 'default';
+    });
+  </script>
+
+</body>
+
+</html>
